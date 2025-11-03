@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predefined Functions - User Input</title>
+</head>
+<body bgcolor="lightblue">
+
+    <center><h1>Javascript Pre-defined Functions (String and Math)</h1></center>
+
+    <h3 style="color: red;">Enter Your Inputs</h3>
+    <hr>
+
+    <label>Enter a String:</label>
+    <input type="text" id="userString" placeholder="Enter string here"><br><br>
+
+    <label>Enter a Number:</label>
+    <input type="number" id="userNumber" placeholder="Enter number here"><br><br>
+
+    <button onclick="performFunctions()">Show Results</button>
+
+    <h3 style="color: red;">String Methods</h3>
+    <hr>
+    <p>Length : <b id="len"></b></p>
+    <p>Uppercase : <b id="uppercase"></b></p>
+    <p>Substring (2–5) : <b id="substring"></b></p>
+    <p>Replace first 3 letters with 'xyz' : <b id="replace"></b></p>
+    <p>Starts with first 3 letters(xyz) : <b id="startswith"></b></p>
+    <p>Concatenation (+ 'abc') : <b id="con"></b></p>
+
+    <h3 style="color: red;">Math Methods</h3>
+    <hr>
+    <p>Absolute Value : <b id="abs"></b></p>
+    <p>Power (²⁴ example) : <b id="pow"></b></p>
+    <p>Max(2, 4, 16) : <b id="max"></b></p>
+    <p>Round : <b id="round"></b></p>
+    <p>Random Number (0–1) : <b id="random"></b></p>
+    <p>Square Root of 225 : <b id="sqrt"></b></p>
+
+    <script>
+        function performFunctions() {
+            const string = document.getElementById("userString").value;
+            const number = parseFloat(document.getElementById("userNumber").value);
+
+            if (string === "" || isNaN(number)) {
+                alert("Please enter both a valid string and number!");
+                return;
+            }
+
+            // String methods
+            document.getElementById("len").innerHTML = string.length;
+            document.getElementById("uppercase").innerHTML = string.toUpperCase();
+            document.getElementById("substring").innerHTML = string.substring(2, 5);
+            document.getElementById("replace").innerHTML = string.replace(string.substring(0, 3), "xyz");
+            document.getElementById("startswith").innerHTML = string.startsWith(string.substring(0, 3));
+            document.getElementById("con").innerHTML = string + "abc";
+
+            // Math methods
+            document.getElementById("abs").innerHTML = Math.abs(number);
+            document.getElementById("pow").innerHTML = Math.pow(2, 4);
+            document.getElementById("max").innerHTML = Math.max(2, 4, 16);
+            document.getElementById("round").innerHTML = Math.round(number);
+            document.getElementById("random").innerHTML = Math.random().toFixed(3);
+            document.getElementById("sqrt").innerHTML = Math.sqrt(225);
+        }
+    </script>
+</body>
+</html>
